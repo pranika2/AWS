@@ -1,0 +1,43 @@
+{% extends 'index.html' %}
+{% block content %}
+<div class="container">
+    <h1>My booking</h1>
+    <table id="serviceBookingTable" class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Service Center</th>
+                <th>Service Date</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Completion</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.user.username }}</td>
+                <td>{{ booking.service_center.name }}</td>
+                <td>{{ booking.service_date }}</td>
+                <td>{{ booking.description }}</td>
+                <td>{{ booking.status }}</td>
+                <td>{{ booking.completion }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Include Bootstrap and DataTables CSS and JS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            $('#serviceBookingTable').DataTable();
+        });
+    </script>
+</div>
+{% endblock %}

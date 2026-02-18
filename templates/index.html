@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+{% load static  %}
+<html>
+   <head>
+      <!-- basic -->
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <!-- mobile metas -->
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+      <!-- site metas -->
+      <title>Prefix</title>
+      <meta name="keywords" content="">
+      <meta name="description" content="">
+      <meta name="author" content="">
+      <!-- bootstrap css -->
+      <link rel="stylesheet" type="text/css" href="{% static 'css/bootstrap.min.css' %}">
+      <!-- style css -->
+      <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+      <!-- Responsive-->
+      <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+      <!-- fevicon -->
+      <link rel="icon" href="{% static 'images/fevicon.png' %}" type="image/gif" />
+      <!-- font css -->
+      <link href="https://fonts.googleapis.com/css2?family=Sen:wght@400;700;800&display=swap" rel="stylesheet">
+      <!-- Scrollbar Custom CSS -->
+      <link rel="stylesheet" href="{% static 'css/jquery.mCustomScrollbar.min.css' %}">
+      <!-- Tweaks for older IEs-->
+      <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
+   </head>
+   <body>
+      <div class="header_section">
+         <div class="container-fluid">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+               <a class="navbar-brand"href="index.html">Service HUb</a>
+               <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+               <span class="navbar-toggler-icon"></span>
+               </button>
+               <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                  <ul class="navbar-nav ml-auto">
+                     <li class="nav-item active">
+                        <a class="nav-link" href="{%url 'index' %}">Home</a>
+                     </li>
+                     {% if request.user.is_authenticated %}
+                     <li class="nav-item">
+                        <a class="nav-link" href="{%url 'book_service' %}">Book Service</a>
+                     </li>
+                     <li class="nav-item">
+                        <a class="nav-link" href="{%url 'my_booking' %}">My Bookings</a>
+                     </li>
+                     
+                    
+                     {% endif  %}
+                  </ul>
+                  <form class="form-inline my-2 my-lg-0">
+                     <div class="login_bt">
+                        <ul>
+                     {% if request.user.is_authenticated %}
+
+                     <li><a href="{%url 'signout' %}">{{request.user}} (logout)</a></li>
+                           
+                          
+                           {% else %}
+                           <li><a href="{%url 'signin' %}">Login</a></li>
+                           <li><a href="{%url 'signup' %}">Register</a></li>
+
+                           {% endif %}
+                        </ul>
+                     </div>
+                  </form>
+               </div>
+            </nav>
+         </div>
+
+         {% block content %}
+         <!-- banner section start --> 
+         <div class="banner_section layout_padding">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h1 class="banner_taital">🚗 AI SERVICE HUB – <span style="color: #2b2b2b;">SMART VEHICLE DIAGNOSTICS</span></h1>
+                        <p class="banner_text">Enter your vehicle’s symptoms, and our AI-powered system will analyze and identify potential issues in seconds.</p>
+                        <div class="started_text"><a href="{%url 'ai_chat' %}" >AI Chat</a></div>
+                        <div class="started_text"><a href="#">Book Service</a></div>
+                    </div>
+                    <div class="col-md-6">
+                        <div id="banner_slider" class="carousel slide" data-ride="carousel">
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <div class="banner_img"><img src="{% static 'images/ai-diagnose.png' %}"></div>
+                                </div>
+                                <div class="carousel-item">
+                                    <div class="banner_img"><img src="{% static 'images/car-service.png' %}"></div>
+                                </div>
+                                <div class="carousel-item">
+                                    <div class="banner_img"><img src="{% static 'images/booking-service.png' %}"></div>
+                                </div>
+                            </div>
+                            <a class="carousel-control-prev" href="#banner_slider" role="button" data-slide="prev">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+                            <a class="carousel-control-next" href="#banner_slider" role="button" data-slide="next">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+         <!-- banner section end -->
+      </div>
+      <!-- header section end -->
+      <!-- select box section start -->
+  
+      <!-- services section start -->
+      <div class="services_section layout_padding">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-4">
+                  <h1 class="services_taital">AI Vehicle Service Hub</h1>
+                  <p class="services_text">An advanced AI-powered platform for vehicle diagnostics, predictive maintenance, and real-time assistance. Ensure your vehicle is always in top condition with cutting-edge technology.</p>
+                  <div class="readmore_btn"><a href="#">Learn More</a></div>
+               </div>
+               <div class="col-md-8">
+                  <h1 class="services_taital">
+                     <div class="services_box">
+                        <div class="services_box_left">
+                           <h5 class="fashion_text">Predictive Maintenance</h5>
+                           <div><img src="{% static 'images/icon-1.png' %}" alt="Predictive Maintenance"></div>
+                        </div>
+                        <div class="services_box_right">
+                           <h5 class="fashion_text">Real-time Diagnostics</h5>
+                           <div><img src="{% static 'images/icon-2.png' %}" alt="Real-time Diagnostics"></div>
+                        </div>
+                     </div>
+                     <div class="services_box_2">
+                        <div class="services_box_left">
+                           <h5 class="fashion_text">Smart Road Assistance</h5>
+                           <div><img src="{% static 'images/icon-3.png' %}" alt="Smart Road Assistance"></div>
+                        </div>
+                        <div class="services_box_right">
+                           <h5 class="fashion_text">AI-Driven Repairs</h5>
+                           <div><img src="{% static 'images/icon-4.png' %}" alt="AI-Driven Repairs"></div>
+                        </div>
+                     </div>
+                  </h1>
+               </div>
+            </div>
+         </div>
+      </div>
+      
+   
+
+      {% endblock %}
+    
+    <!-- Toast Messages -->
+    {% for message in messages %}
+    <div class="toast-container">
+        <div id="toast-{{ forloop.counter }}" class="toast show {{ message.tags }}" role="alert">
+            <div class="toast-body">
+                {{ message }}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+      <!-- footer section start -->
+      <div class="footer_section layout_padding">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-12">
+                  <div class="footer_logo">Service Hub</div>
+               </div>
+            </div>
+            <div class="footer_section_2">
+               
+            </div>
+           
+         </div>
+      </div>
+      <!-- footer section end -->
+      <!-- copyright section start -->
+      <div class="copyright_section">
+         <div class="container">
+            <p class="copyright_text">2025 All Rights Reserved. Design by <a href=""> <a href="">Service Hub</a></p>
+         </div>
+      </div>
+      <!-- copyright section end -->
+      <!-- Javascript files-->
+      <script src="{% static 'js/jquery.min.js' %}"></script>
+      <script src="{% static 'js/popper.min.js' %}"></script>
+      <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+      <script src="{% static 'js/jquery-3.0.0.min.js' %}"></script>
+      <script src="{% static 'js/plugin.js' %}"></script>
+      <!-- sidebar -->
+      <script src="{% static 'js/jquery.mCustomScrollbar.concat.min.js' %}"></script>
+      <script src="{% static 'js/custom.js' %}"></script>
+      <!-- javascript --> 
+      <script>
+         // Material Select Initialization
+         $(document).ready(function() {
+         $('.mdb-select').materialSelect();
+         $('.select-wrapper.md-form.md-outline input.select-dropdown').bind('focus blur', function () {
+         $(this).closest('.select-outline').find('label').toggleClass('active');
+         $(this).closest('.select-outline').find('.caret').toggleClass('active');
+         });
+         });
+      </script>
+      <script>
+         // Display Toast Messages
+         document.addEventListener("DOMContentLoaded", function () {
+             const toasts = document.querySelectorAll('.toast');
+             toasts.forEach(toastEl => {
+                 new bootstrap.Toast(toastEl, { delay: 5000 }).show();
+             });
+         });
+     </script>
+   </body>
+</html>

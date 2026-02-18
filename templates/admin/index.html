@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #e0fdf9;
+        }
+        .navbar {
+            background-color: #000;
+        }
+        .navbar-brand, .nav-link, .dropdown-item {
+            color: #ffa500 !important;
+        }
+        .dropdown-menu {
+            background-color: #000;
+        }
+        .dashboard {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <a class="navbar-brand" href="#">Ai Service Hub</a>
+        <div class="collapse navbar-collapse justify-content-center">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="{%url 'user_admin' %}">User</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{%url 'volunteer_admin' %}">Service Hub</a>
+                </li>
+            </ul>
+        </div>
+        <div class="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                User
+            </a>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
+                <!-- <a class="dropdown-item" href="#">Profile</a> -->
+                <a class="dropdown-item" href="{%url 'signout' %}">Logout</a>
+            </div>
+        </div>
+    </nav>
+{% block content %}
+    <div class="container dashboard">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">User</h5>
+                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Service Hub</h5>
+                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                    </div>
+                </div>
+            </div>
+        
+        </div>
+    </div>
+
+    {% endblock %}
+    
+    <!-- Toast Messages -->
+    {% for message in messages %}
+    <div class="toast-container">
+        <div id="toast-{{ forloop.counter }}" class="toast show {{ message.tags }}" role="alert">
+            <div class="toast-body">
+                {{ message }}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    <footer class="footer mt-auto py-3 bg-dark">
+        <div class="container text-center">
+            <span class="text-muted">&copy; 2024 Service Hub. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        // Display Toast Messages
+        document.addEventListener("DOMContentLoaded", function () {
+            const toasts = document.querySelectorAll('.toast');
+            toasts.forEach(toastEl => {
+                new bootstrap.Toast(toastEl, { delay: 5000 }).show();
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{% extends 'service/index.html' %}
+{% block content %}
+
+<div class="container">
+
+    <table id="serviceBookingTable" class="table table-bordered ">
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Service Center</th>
+                <th>Service Date</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Completion</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in service_bookings %}
+            <tr>
+                <td>{{ booking.user.username }}</td>
+                <td>{{ booking.service_center.name }}</td>
+                <td>{{ booking.service_date }}</td>
+                <td>{{ booking.description }}</td>
+                <td>{{ booking.status }}</td>
+                <td>{{ booking.completion }}</td>
+                <td>
+                    <form method="post" action="{% url 'approve_booking' booking.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-success">Approve</button>
+                    </form>
+                    <form method="post" action="{% url 'complete_booking' booking.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-warning">Complete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#serviceBookingTable').DataTable();
+    });
+</script>
+
+{% endblock %}

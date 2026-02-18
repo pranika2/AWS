@@ -1,0 +1,28 @@
+{% extends 'index.html' %}
+{% block content %}
+<style>
+    .content{
+        max-width: 500px;
+        margin: auto;
+        padding: 20px;
+        border: 1px solid;
+        text-align: center;
+    }
+</style>
+
+
+<div class="container">
+    <div class="content mb-5">
+        <h4>LOGIN</h4>
+        <form action="" method="post">
+            {% csrf_token %}
+            <input type="text" class="form-control" required placeholder="Username" name="uname">
+            <br>
+            <input type="password" class="form-control" required placeholder="Password" name="pswd">
+            <br>
+            <button type="submit" class="btn btn-info">Login</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
